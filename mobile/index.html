@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>World Cup Tracker</title>
+
+<!-- MOBILE-ONLY STYLES -->
+<link rel="stylesheet" href="style.mobile.css" />
+</head>
+
+<body>
+
+<header>
+  <h1>World Cup Tracker</h1>
+
+  <div class="header-row">
+        <select id="worldcupDropdown">
+      <option value="">World Cup</option>
+    </select>
+  </div>
+
+  <div class="header-row">
+    <button id="btnBracketChart">World Cup Bracket Chart</button>
+  </div>
+</header>
+
+<main>
+  <!-- MAIN VIEW (TABS + CONTENT) -->
+  <div id="finishedView"></div>
+</main>
+
+<!-- ============================================================
+     BRACKET OVERLAY (MOBILE)
+============================================================ -->
+<div id="bracketOverlay" class="bracket-overlay">
+  <div class="bracket-overlay-content">
+
+    <!-- CLOSE BUTTON -->
+    <button id="closeBracketOverlay" class="bracket-close-btn">✕</button>
+
+    <!-- BRACKET + REPORT VIEW -->
+    <div id="bracketChartView"></div>
+
+  </div>
+</div>
+
+<!-- MOBILE ENGINE -->
+<script src="app.mobile.js"></script>
+
+</body>
+</html>

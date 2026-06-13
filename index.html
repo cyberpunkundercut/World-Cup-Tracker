@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <!-- REAL MOBILE REDIRECT (100% reliable) -->
+  <script>
+    const isMobile = /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|Mobile/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = "mobile/index.html";
+    }
+  </script>
+
+  <meta charset="UTF-8">
+  <title>World Cup Tracker / Editor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>World Cup Tracker / Editor</h1>
+
+  <div class="header-row">
+    <label>World Cup Year</label>
+    <select id="worldcupDropdown"></select>
+  </div>
+
+  <div class="header-row">
+    <label>New World Cup Year</label>
+    <input type="text" id="editYear" placeholder="">
+
+    <label>Format</label>
+    <select id="formatDropdown">
+      <option value="">World Cup Format</option>
+      <option value="24">24 Teams</option>
+      <option value="32">32 Teams</option>
+      <option value="48">48 Teams</option>
+    </select>
+
+    <button id="btnCreate">Create New</button>
+    <button id="btnLoadWorldCup">Load World Cup</button>
+    <button id="btnSaveWorldCup">Save World Cup</button>
+  </div>
+</header>
+
+<main>
+  <div class="main-grid">
+
+    <section id="teamsPanel">
+      <h2>Groups</h2>
+      <div id="editTeams"></div>
+
+      <div class="section-actions">
+        <button id="btnLoadTeams">Load Teams</button>
+        <button id="btnSaveTeams">Save Teams</button>
+      </div>
+    </section>
+
+    <section id="seasonsPanel">
+      <h2>Season</h2>
+      <div id="finishedView"></div>
+
+      <div class="section-actions">
+        <button id="btnLoadSeason">Load Current Round</button>
+        <button id="btnSaveSeason">Save Current Round</button>
+        <button id="btnBracketChart">World Cup Bracket Chart</button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <p>
+    Group Stage displays full FIFA stats:
+    <strong>W / D / L / GF / GA / GD / PTS</strong>.<br><br>
+
+    Knockout rounds show:
+    <strong>Score, Extra Time, Penalty Shootout</strong>.<br>
+    Editable World Cups auto‑generate match tables for manual editing.<br><br>
+
+    Use <strong>Load Current Round</strong> to load each tab’s data.<br>
+    <strong>24‑team:</strong> Group Stage → Round of 16 → QF → SF → 3rd → Final<br>
+    <strong>32‑team:</strong> Group Stage → Round of 16 → QF → SF → 3rd → Final<br>
+    <strong>48‑team:</strong> Group Stage → Round of 32 → Round of 16 → QF → SF → 3rd → Final
+  </p>
+</footer>
+
+<div id="bracketOverlay" class="bracket-overlay" style="display:none;">
+  <div class="bracket-overlay-content">
+    <button id="closeBracketOverlay" class="bracket-close-btn">✕</button>
+    <div id="bracketChartView"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
