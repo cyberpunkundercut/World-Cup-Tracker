@@ -833,11 +833,11 @@ function renderFinalPanel(worldcup, container) {
 
   row.innerHTML = `
     <span class="team-name">${t1}</span>
-    <span class="score-separator">
-      <span>${m.score1 ?? ""}</span>
-      <span class="score-line"></span>
-      <span>${m.score2 ?? ""}</span>
-    </span>
+    <div class="score-box">
+  <span class="score-num">${m.score1 ?? ""}</span>
+  <span class="score-line"></span>
+  <span class="score-num">${m.score2 ?? ""}</span>
+  </div>
     <span class="team-name">${t2}</span>
     <span>${etH}</span>
     <span>${etA}</span>
